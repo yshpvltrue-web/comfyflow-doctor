@@ -1,5 +1,9 @@
 # ComfyFlow Doctor
 
+**Check dependencies before sharing or running a workflow.**
+
+Workflow Passport separates recorded model and node requirements from the creative graph. Share a small compatibility manifest rather than the full workflow. See [the passport guide](docs/passport.md) for commands, privacy limitations and coverage.
+
 An early-stage, dependency-free Python CLI for offline structural diagnostics of ComfyUI API-format workflows.
 
 ## Usage
