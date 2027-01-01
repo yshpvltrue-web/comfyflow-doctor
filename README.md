@@ -17,7 +17,7 @@ Checks missing source nodes, negative output indices, malformed nodes and depend
 
 ## Roadmap
 
-- Support for editor-format workflow exports.
+- Expand editor validation to newer link schemas and subgraphs.
 
 Contributions and reproducible bug reports are welcome.
 
@@ -30,3 +30,11 @@ python inventory.py workflow.json object_info.json
 ```
 
 This checks unavailable node classes, missing required inputs and unavailable enumerated options (including model names exposed by loaders). It does not scan model files directly or validate every runtime constraint. Metadata reflects the instance that exported it. No network access is required by the CLI itself.
+
+## Desktop interface
+
+Run `python gui.py` with Python and Tk installed (some Linux distributions require python3-tk). Choose a workflow JSON and optionally local object_info metadata. Classic editor exports with array-based links are supported for structural checks; newer link schemas and subgraphs are not yet supported. Inventory checks require API format. No installer is currently provided.
+
+## Project status
+
+Early-stage software seeking real-world feedback. See CONTRIBUTING.md for reporting issues and contributing tests.
