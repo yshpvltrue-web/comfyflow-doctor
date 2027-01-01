@@ -13,3 +13,18 @@ class PassportTests(unittest.TestCase):
     def test_unknown_version(self):
         with self.assertRaises(ValueError):
             compare_passport({"version":99}, {})
+
+    def test_same_name_different_commit(self):
+        workflow = {"1": {"class_type": "CustomNode", "inputs": {}}}
+        metadata = {"CustomNode": {}}
+        expected, older = "a" * 40, "b" * 40
+        manifest = build_passport(workflow, metadata, {"CustomNode": expected})
+        self.assertEqual(compare_passport(manifest, {}, {}), ["Unavailable node: CustomNode"])
+        self.assertEqual(compare_passport(manifest, metadata, {}), ["Revision unverified: CustomNode"])
+        self.assertEqual(compare_passport(manifest, metadata, {"CustomNode": expected}), [])
+        self.assertEqual(compare_passport(manifest, metadata, {"CustomNode": older}),
+                         [f"Commit mismatch: CustomNode (expected {expected}, found {older})"])
+
+    def test_invalid_revision(self):
+        with self.assertRaises(ValueError):
+            build_passport({"1": {"class_type": "X"}}, {}, {"X": "abc"})
