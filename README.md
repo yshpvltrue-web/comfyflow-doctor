@@ -42,3 +42,7 @@ Run `python gui.py` with Python and Tk installed (some Linux distributions requi
 ## Project status
 
 Early-stage software seeking real-world feedback. See CONTRIBUTING.md for reporting issues and contributing tests.
+
+## Verify exact model contents
+
+Export a SHA-256 fingerprint with `python fingerprint.py model.safetensors > model-fingerprint.json`. On another machine run `python fingerprint.py local-model.safetensors --against model-fingerprint.json`. This detects same-name files with different bytes, uses bounded memory and does not transmit model data or include paths in the fingerprint. This is a separate manual check, not yet integrated into Passport. Matching model bytes alone does not guarantee identical generation results.
